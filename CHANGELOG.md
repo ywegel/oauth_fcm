@@ -17,6 +17,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Crate features `rust_crypto` and `aws_lc_rs` to choose the jsonwebtoken backend (#23)
+
+### Changed
+- Update reqwest, jsonwebtoken and thiserror and their dev-dependencies (#23)
+- Set the minimum supported Rust version to 1.88, the minimum of jsonwebtoken 12 (#23)
+
 
 ## [0.3.0] - 2024-12-15
 

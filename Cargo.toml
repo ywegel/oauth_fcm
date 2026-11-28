@@ -2,6 +2,7 @@
 name = "oauth_fcm"
 version = "0.3.0"
 edition = "2021"
+rust-version = "1.88"
 authors = ["Yannick Wegel <dev@pizzaboi.de>"]
 description = "A library for sending both data and notification Firebase Cloud Messaging (FCM) messages"
 license = "MIT"
@@ -15,21 +16,26 @@ exclude = [
     ".github/*"
 ]
 
+[features]
+default = ["rust_crypto"]
+rust_crypto = ["jsonwebtoken/rust_crypto"]
+aws_lc_rs = ["jsonwebtoken/aws_lc_rs"]
+
 [dependencies]
-reqwest = { version = "0.11", features = ["json"] }
+reqwest = { version = "0.12", features = ["json"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 tokio = { version = "1.0", features = ["full"] }
-jsonwebtoken = "8.0"
-thiserror = "1.0"
+jsonwebtoken = "12.0"
+thiserror = "2.0"
 
 tracing = "0.1.40"
 
 [dev-dependencies]
 # Testing
-mockito = "1.4.0"
-tracing-subscriber = "0.3.18"
-tokio-test = "0.4.4"
+mockito = "1.7.2"
+tracing-subscriber = "0.3.23"
+tokio-test = "0.4.6"
 
 # Examples
 axum = "0.7.5"
