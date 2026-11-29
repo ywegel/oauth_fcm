@@ -19,6 +19,49 @@ Add the following to your `Cargo.toml` file:
 oauth_fcm = "0.3.0"
 ```
 
+## Choosing a crypto backend
+
+The library signs its tokens with `jsonwebtoken`, which needs one crypto backend. Two are
+available, and each is a crate feature:
+
+- `rust_crypto` (default): pure Rust, no C compiler needed.
+- `aws_lc_rs`: bindings to AWS-LC, a C library. It needs a C compiler to build.
+
+To use the default:
+
+```toml
+[dependencies]
+oauth_fcm = "0.3.0"
+```
+
+To use `aws_lc_rs`:
+
+```toml
+[dependencies]
+oauth_fcm = { version = "0.3.0", default-features = false, features = ["aws_lc_rs"] }
+```
+
+To use `rust_crypto` without the default features:
+
+```toml
+[dependencies]
+oauth_fcm = { version = "0.3.0", default-features = false, features = ["rust_crypto"] }
+```
+
+Enable exactly one. If both end up enabled (e.g. through another crate), install one
+yourself before the first token is created, or token creation panics:
+
+```rust
+fn main() {
+    // or oauth_fcm::crypto::aws_lc::DEFAULT_PROVIDER
+    oauth_fcm::crypto::rust_crypto::DEFAULT_PROVIDER
+        .install_default()
+        .expect("a crypto provider was already installed");
+
+    // ... create the token manager and send messages
+}
+```
+
 ## Usage
 
 Simple example for axum. More detailed examples for other frameworks can be found in

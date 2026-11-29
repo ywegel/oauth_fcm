@@ -13,6 +13,11 @@
     clippy::future_not_send
 )]
 
+#[cfg(not(any(feature = "rust_crypto", feature = "aws_lc_rs")))]
+compile_error!(
+    "oauth_fcm needs a crypto backend: enable the `rust_crypto` (default) or the `aws_lc_rs` feature"
+);
+
 use std::fmt::Debug;
 use std::io::Read;
 
@@ -21,6 +26,17 @@ pub use error::NetworkError;
 pub use fcm::send_fcm_message;
 pub use fcm::send_fcm_message_with_url;
 pub use fcm::FcmNotification;
+/// The crypto backends of `jsonwebtoken`.
+///
+/// Only needed if both `rust_crypto` and `aws_lc_rs` are enabled. Then install
+/// one before the first token is created:
+///
+/// ```ignore
+/// oauth_fcm::crypto::rust_crypto::DEFAULT_PROVIDER
+///     .install_default()
+///     .expect("a crypto provider was already installed");
+/// ```
+pub use jsonwebtoken::crypto;
 pub use token_manager::SharedTokenManager;
 pub use token_manager::TokenManager;
 use tracing::info;

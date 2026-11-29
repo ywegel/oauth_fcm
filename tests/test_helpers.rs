@@ -1,10 +1,11 @@
+#![allow(dead_code)]
+
 #[derive(serde::Serialize)]
 pub struct TestData {
     pub title: String,
     pub description: String,
 }
 
-#[allow(dead_code)]
 pub struct FcmBaseTest {
     oauth_host: String,
     pub oauth_path: String,
@@ -29,11 +30,10 @@ impl FcmBaseTest {
     }
 
     pub fn mock_auth_url(&self) -> String {
-        format!("{}{}", &self.oauth_host, &self.oauth_path)
+        format!("{}{}", self.oauth_host, self.oauth_path)
     }
 
-    #[allow(dead_code)]
     pub fn mock_fcm_url(&self) -> String {
-        format!("{}{}", &self.fcm_host, &self.fcm_path)
+        format!("{}{}", self.fcm_host, self.fcm_path)
     }
 }
