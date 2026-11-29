@@ -48,9 +48,19 @@ To use `rust_crypto` without the default features:
 oauth_fcm = { version = "0.3.0", default-features = false, features = ["rust_crypto"] }
 ```
 
-Enable only one. If both are enabled (for example through another crate in your build),
-`jsonwebtoken` cannot pick one, and your program must install a `CryptoProvider` itself
-before the first token is created.
+Enable exactly one. If both end up enabled (e.g. through another crate), install one
+yourself before the first token is created, or token creation panics:
+
+```rust
+fn main() {
+    // or oauth_fcm::crypto::aws_lc::DEFAULT_PROVIDER
+    oauth_fcm::crypto::rust_crypto::DEFAULT_PROVIDER
+        .install_default()
+        .expect("a crypto provider was already installed");
+
+    // ... create the token manager and send messages
+}
+```
 
 ## Usage
 
