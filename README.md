@@ -16,7 +16,7 @@ Add the following to your `Cargo.toml` file:
 
 ```toml
 [dependencies]
-oauth_fcm = "0.3.0"
+oauth_fcm = "0.4.0"
 ```
 
 ## Choosing a crypto backend
@@ -31,21 +31,21 @@ To use the default:
 
 ```toml
 [dependencies]
-oauth_fcm = "0.3.0"
+oauth_fcm = "0.4.0"
 ```
 
 To use `aws_lc_rs`:
 
 ```toml
 [dependencies]
-oauth_fcm = { version = "0.3.0", default-features = false, features = ["aws_lc_rs"] }
+oauth_fcm = { version = "0.4.0", default-features = false, features = ["aws_lc_rs"] }
 ```
 
 To use `rust_crypto` without the default features:
 
 ```toml
 [dependencies]
-oauth_fcm = { version = "0.3.0", default-features = false, features = ["rust_crypto"] }
+oauth_fcm = { version = "0.4.0", default-features = false, features = ["rust_crypto"] }
 ```
 
 Enable exactly one. If both end up enabled (e.g. through another crate), install one
